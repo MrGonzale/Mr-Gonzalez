@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniel Pico — Screen & Media • Taekwondo</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --dark:#0A1D37;     /* deep navy */
+      --text:#172B4D;     /* slate */
+      --muted:#6B7C8E;    /* steel */
+      --accent:#D4A841;   /* warm gold */
+      --bg:#F8F9FA;       /* off white */
+    }
+    body{ font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: var(--bg); }
+    .primary-text{ color: var(--text); }
+    .secondary-text{ color: var(--muted); }
+    .accent{ color: var(--accent); }
+    .bg-accent{ background-color: var(--accent); }
+    .bg-dark{ background-color: var(--dark); }
+
+    /* ===== Cinematic transitions & effects ===== */
+    .scene{ position: relative; overflow: hidden; }
+    .wipe-in{ opacity:0; transform: translateY(30px) scale(.98); filter: saturate(.9) contrast(.95); transition: all 1s cubic-bezier(.2,.65,.2,1); }
+    .wipe-in.inview{ opacity:1; transform: translateY(0) scale(1); filter: saturate(1) contrast(1); }
+
+    /* Ken Burns slow zoom for hero bg */
+    @keyframes kenburns { from{ transform: scale(1) translateZ(0); } to{ transform: scale(1.07) translateZ(0); } }
+    .kenburns > .kb-img{ animation: kenburns 18s ease-in-out infinite alternate; transform-origin: center; }
+
+    /* Color grade overlays */
+    .grade-warm{ background: radial-gradient(1200px 600px at 70% 30%, rgba(212,168,65,.35), transparent 60%), linear-gradient(180deg, rgba(5,8,16,.60), rgba(5,8,16,.10)); mix-blend-mode: multiply; }
+    .grade-cool{ background: linear-gradient(180deg, rgba(10,29,55,.65), rgba(10,29,55,.20)); }
+
+    /* Custom edited banner look (filters + blend) */
+    .cinema img{ filter: contrast(1.05) saturate(1.1) brightness(.98); }
+    .cinema::after{ content:''; position:absolute; inset:0; pointer-events:none; background:
+      linear-gradient(180deg, rgba(0,0,0,.60) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 100%),
+      radial-gradient(800px 300px at 80% 10%, rgba(212,168,65,.25), transparent 60%);
+      mix-blend-mode: multiply;
+    }
+
+    /* Image cards hover gloss */
+    .gloss{ position:relative; overflow:hidden; }
+    .gloss::before{ content:''; position:absolute; top:-120%; left:-40%; width:60%; height:300%; transform: rotate(25deg);
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.22) 50%, rgba(255,255,255,0) 100%);
+      transition: transform .8s ease, opacity .8s ease; opacity:0;
+    }
+    .gloss:hover::before{ transform: rotate(25deg) translateX(220%); opacity:1; }
+
+    /* Sticky nav backdrop blur */
+    .glass{ backdrop-filter: saturate(160%) blur(10px); background: rgba(255,255,255,.7); }
+
+    /* Masonry-like gallery using columns on large screens */
+    @media (min-width:1024px){
+      .masonry{ column-count: 3; column-gap: 1.5rem; }
+      .masonry > img{ break-inside: avoid; margin-bottom: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======= Header / Nav ======= -->
+<header class="fixed top-0 inset-x-0 z-50">
+  <nav id="nav" class="glass border-b border-white/40">
+    <div class="mx-auto max-w-7xl px-4 md:px-8 lg:px-10">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <img src="https://i.imgur.com/5n5qayN.png" alt="DP Monogram" class="h-9 w-9 rounded-full ring-2 ring-white/70" />
+          <span class="font-semibold tracking-tight">Daniel Pico</span>
+        </a>
+        <ul id="menu" class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <li><a href="#about" class="hover:text-[var(--accent)]">About</a></li>
+          <li><a href="#media" class="hover:text-[var(--accent)]">Screen & Media</a></li>
+          <li><a href="#taekwondo" class="hover:text-[var(--accent)]">Taekwondo</a></li>
+          <li><a href="#portfolio" class="hover:text-[var(--accent)]">Portfolio</a></li>
+          <li><a href="#contact" class="hover:text-[var(--accent)]">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ======= HERO (Media-first, cinematic) with YOUR kitchen image ======= -->
+<section class="scene relative min-h-[88vh] flex items-center justify-center kenburns">
+  <!-- Background image inside kenburns container -->
+  <div class="kb-img absolute inset-0 bg-cover bg-center" style="
+       background-image:
+         image-set(
+           url('https://i.imgur.com/Q8zedo6.jpeg') 1x,
+           url('https://i.imgur.com/Q8zedo6.png') 1x
+         ),
+         url('https://i.imgur.com/Q8zedo6.jpeg');
+       "></div>
+  <!-- Warm color grade -->
+  <div class="absolute inset-0 grade-warm"></div>
+
+  <div class="relative z-10 text-center px-6 wipe-in">
+    <h1 class="text-white text-4xl md:text-6xl font-extrabold leading-tight">
+      Creative Screen & Media <span class="block text-[var(--accent)]">for Engaged Learning</span>
+    </h1>
+    <p class="mt-5 text-white/90 text-base md:text-lg font-medium max-w-2xl mx-auto">
+      Storytelling, editing, and design — brought together with discipline and clarity.
+    </p>
+    <div class="mt-8 flex items-center justify-center gap-4">
+      <a href="#media" class="bg-accent text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:brightness-95 transition">Explore Media</a>
+      <a href="#taekwondo" class="bg-white/10 text-white font-semibold py-3 px-6 rounded-full border border-white/30 hover:bg-white/20 transition">See Taekwondo</a>
+    </div>
+  </div>
+</section>
+
+<main class="relative">
+
+  <!-- ======= About (media-focused) ======= -->
+  <section id="about" class="py-16 md:py-24 bg-dark text-white scene">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 wipe-in">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="order-2 md:order-1">
+          <h2 class="text-3xl md:text-4xl font-extrabold">About Me</h2>
+          <div class="w-12 h-1 bg-accent rounded-full mt-3 mb-6"></div>
+          <p class="text-lg text-white/85 mb-4">
+            I’m a Bachelor of Education (Secondary) student majoring in <strong>Screen & Media</strong>. My work focuses on storytelling, editing, and visual communication to build engaging, inclusive classrooms.
+          </p>
+          <p class="text-lg text-white/85">
+            I bring production skills (planning, shooting, editing) together with teaching practice—so students learn by creating, reflecting, and sharing.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-8">
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-medium">Editing</span>
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-medium">Cinematography</span>
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-medium">Motion Graphics</span>
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-medium">Story Structure</span>
+          </div>
+        </div>
+
+        <!-- Custom-edited banner look: filter + overlay -->
+        <div class="order-1 md:order-2 relative cinema rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+          <img src="https://i.imgur.com/T6ju4B5.jpeg" alt="Editing workspace" class="w-full h-[420px] object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SCREEN & MEDIA ======= -->
+  <section id="media" class="relative py-16 md:py-24 scene">
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 wipe-in">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Screen & Media</h2>
+      <div class="w-12 h-1 bg-accent rounded-full mt-3 mb-6"></div>
+      <p class="max-w-2xl text-slate-700 text-lg mb-10">
+        Editing, cinematography, and motion storytelling—used to spark engagement and build digital literacy.
+      </p>
+
+      <!-- Feature banner with gloss -->
+      <div class="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 relative gloss">
+        <img src="https://i.imgur.com/dqzvgR3.jpeg" alt="Cinematic still" class="w-full h-[360px] object-cover" />
+      </div>
+
+      <!-- Projects row -->
+      <div class="grid md:grid-cols-2 gap-8 mt-10">
+        <a href="https://youtu.be/g8ZKiLHcC7E?si=knGk86SYJUBNSkkw" target="_blank" class="card rounded-xl bg-white p-6 border border-slate-200 hover:shadow-lg transition">
+          <div class="flex items-center gap-3 text-slate-800">
+            <svg class="w-5 h-5 flex-none text-[var(--accent)]" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8l6 4-6 4V8z"/></svg>
+            <h3 class="font-bold">Project #1 — Short Film</h3>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">Narrative structure, coverage, and pacing.</p>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=nxL-Pzwx840" target="_blank" class="card rounded-xl bg-white p-6 border border-slate-200 hover:shadow-lg transition">
+          <div class="flex items-center gap-3 text-slate-800">
+            <svg class="w-5 h-5 flex-none text-[var(--accent)]" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8l6 4-6 4V8z"/></svg>
+            <h3 class="font-bold">Project #2 — Edit & Sound</h3>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">Atmosphere through color and audio.</p>
+        </a>
+      </div>
+
+      <!-- Polished gallery -->
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <img src="https://i.imgur.com/RPsLHVu.png" alt="Media Poster/Frame" class="rounded-xl shadow-lg mb-6 gloss" />
+        <img src="https://i.imgur.com/i9eSWQb.png" alt="Graphics/Compositing" class="rounded-xl shadow-lg mb-6 gloss" />
+        <img src="https://i.imgur.com/xVrScDt.png" alt="Storyboard/Design" class="rounded-xl shadow-lg mb-6 gloss" />
+        <img src="https://i.imgur.com/T6ju4B5.jpeg" alt="Editing workspace" class="rounded-xl shadow-lg mb-6 gloss" />
+        <img src="https://i.imgur.com/D5VWeho.png" alt="Title/Thumbnail" class="rounded-xl shadow-lg mb-6 gloss" />
+        <img src="https://i.imgur.com/p6Uuuhi.jpeg" alt="Production still" class="rounded-xl shadow-lg mb-6 gloss" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Taekwondo ======= -->
+  <section id="taekwondo" class="py-16 md:py-24 bg-white scene">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 wipe-in">
+      <h2 class="text-3xl md:text-4xl font-extrabold primary-text">Taekwondo Career & Teaching</h2>
+      <div class="w-12 h-1 bg-accent rounded-full mt-3 mb-6"></div>
+      <p class="text-lg secondary-text max-w-3xl">
+        Discipline, respect, and structured progression—values I transfer directly into my teaching and media practice.
+      </p>
+
+      <!-- Big banner with cool grading -->
+      <div class="relative mt-10 rounded-2xl overflow-hidden shadow-2xl">
+        <img src="https://i.imgur.com/H7TqVrE.jpeg" alt="International training group" class="w-full h-[360px] object-cover" />
+        <div class="absolute inset-0 grade-cool"></div>
+        <div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
+          <h3 class="text-2xl md:text-3xl font-bold text-white">International Training Excellence</h3>
+          <p class="text-white/85">Representing Australia, building global martial arts relationships and mentorship.</p>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <img src="https://i.imgur.com/YOmPbhj.jpeg" alt="Stretching/Training" class="rounded-xl shadow-md gloss" />
+        <img src="https://i.imgur.com/QDtqS9u.jpeg" alt="Class training moment" class="rounded-xl shadow-md gloss" />
+        <img src="https://i.imgur.com/HGifuVx.jpeg" alt="Competition/Coaching" class="rounded-xl shadow-md gloss" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Portfolio CTA ======= -->
+  <section id="portfolio" class="py-16 md:py-24 bg-dark scene">
+    <div class="max-w-5xl mx-auto px-6 text-center text-white wipe-in">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Explore More Work</h2>
+      <p class="mt-3 text-white/85">
+        See all projects, reels, and teaching resources in one place.
+      </p>
+      <div class="mt-8">
+        <a href="https://linktr.ee/Daniel_Pico" target="_blank" class="inline-flex items-center gap-2 bg-accent text-white font-semibold py-3 px-7 rounded-full shadow-lg hover:brightness-95 transition">
+          Visit Linktree
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Contact ======= -->
+  <section id="contact" class="py-16 md:py-24 scene">
+    <div class="max-w-6xl mx-auto px-6 wipe-in">
+      <h2 class="text-3xl md:text-4xl font-extrabold primary-text">Let’s Connect</h2>
+      <div class="w-12 h-1 bg-accent rounded-full mt-3 mb-10"></div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="h-12 w-12 flex items-center justify-center bg-dark rounded-full mx-auto mb-4">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h4 class="text-lg font-bold text-center primary-text">Email</h4>
+          <p class="text-sm text-center secondary-text mt-1">danialejandro02@gmail.com</p>
+        </div>
+
+        <div class="card bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="h-12 w-12 flex items-center justify-center bg-dark rounded-full mx-auto mb-4">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.247 1.26a11.05 11.05 0 005.105 5.105l1.26-2.247a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.794 21 3 14.206 3 6V5z"/></svg>
+          </div>
+          <h4 class="text-lg font-bold text-center primary-text">Phone</h4>
+          <p class="text-sm text-center secondary-text mt-1">0426 979 753</p>
+        </div>
+
+        <a href="https://linktr.ee/Daniel_Pico" target="_blank" class="card bg-white rounded-2xl p-6 border border-slate-200">
+          <div class="h-12 w-12 flex items-center justify-center bg-dark rounded-full mx-auto mb-4">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/></svg>
+          </div>
+          <h4 class="text-lg font-bold text-center primary-text">Linktree</h4>
+          <p class="text-xs text-center secondary-text mt-1">All links & projects</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======= Footer ======= -->
+<footer class="bg-dark text-white py-8 text-center">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-sm opacity-80">&copy; 2025 Daniel Pico. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- ======= JS: intersection observer for wipes ======= -->
+<script>
+  const wipeTargets = document.querySelectorAll('.wipe-in');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('inview');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.2});
+  wipeTargets.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
